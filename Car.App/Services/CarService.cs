@@ -83,7 +83,7 @@ namespace CarRental.App.Services
         {
             string? imageUrl = null;
 
-            if (dto.Image != null)
+            if (dto.Image is not null)
                 imageUrl = await SaveImageAsync(dto.Image, _http.HttpContext);
 
             var car = new Car
@@ -107,7 +107,7 @@ namespace CarRental.App.Services
             var existing = await _repository.GetByIdAsync(dto.Id);
             if (existing == null) return false;
 
-            if (dto.Image != null)
+            if (dto.Image is not null)
             {
                 DeleteImage(existing.ImageUrl);
                 existing.ImageUrl = await SaveImageAsync(dto.Image , _http.HttpContext);
